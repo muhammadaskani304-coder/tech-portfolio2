@@ -1,0 +1,583 @@
+Here is the complete, professional website code containing **every single project, assignment, description, and file reference** you provided. It is styled with a modern, dark tech theme featuring smooth navigation and crisp project layouts.
+
+You can paste this entire block directly into your Google Site using the **"Embed Code"** option, or save it as an `index.html` file to put it on GitHub Pages!
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Askani - Technology Solutions Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #0b0c10;
+            --bg-card: #1f2833;
+            --accent-orange: #ff6b35;
+            --accent-glow: rgba(255, 107, 53, 0.15);
+            --text-light: #f5f5f5;
+            --text-muted: #c5a880;
+            --text-green: #daffde;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: 'Urbanist', sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            background-color: rgba(11, 12, 16, 0.95);
+            border-bottom: 1px solid #333;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--accent-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #a0a0aa;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* HERO BANNER */
+        header {
+            padding: 160px 20px 100px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 70%);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 56px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        header h1 span {
+            color: var(--accent-orange);
+        }
+
+        header p {
+            font-size: 20px;
+            color: #a0a0aa;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+
+        .meta-box {
+            background-color: #111;
+            border: 1px solid #222;
+            border-radius: 12px;
+            display: inline-grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px 40px;
+            padding: 20px 40px;
+            text-align: left;
+        }
+
+        .meta-item strong {
+            color: var(--accent-orange);
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-item span {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        /* CONTAINER AND REUSABLE COMPONENTS */
+        main {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px 100px 20px;
+        }
+
+        section {
+            padding-top: 100px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #1f2833;
+            padding-bottom: 80px;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 span {
+            color: var(--accent-orange);
+        }
+
+        .section-header p {
+            color: #a0a0aa;
+            font-size: 18px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .card {
+            background-color: #111;
+            border: 1px solid #222;
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .card p, .card li {
+            color: var(--text-green);
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+
+        .card li i {
+            color: var(--accent-orange);
+            margin-right: 10px;
+        }
+
+        /* FILE ATTACHMENT BOXES */
+        .file-embed-box {
+            background-color: #161b22;
+            border: 2px dashed #30363d;
+            border-radius: 16px;
+            height: 100%;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-embed-box.image-box {
+            border: 1px solid #30363d;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .file-embed-box i {
+            font-size: 48px;
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+        }
+
+        .file-embed-box h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .file-embed-box p {
+            font-size: 14px;
+            color: #8b949e;
+        }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #0c0d10;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: var(--accent-orange);
+            color: #000;
+            font-weight: 700;
+        }
+
+        td {
+            border-bottom: 1px solid #222;
+            color: var(--text-green);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 968px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .meta-box {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            header h1 {
+                font-size: 38px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">MA<span>.TECH</span></a>
+            <ul class="nav-links">
+                <li><a href="#unit1-2">Communications & Design</a></li>
+                <li><a href="#unit3">Typography</a></li>
+                <li><a href="#unit4">Product Mockup</a></li>
+                <li><a href="#unit5">Capstone Ad</a></li>
+                <li><a href="#unit6">Electronics Labs</a></li>
+                <li><a href="#unit7">Engineering Stool</a></li>
+                <li><a href="#history">Historical Research</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Technology Solutions <span>Culminating Portfolio</span></h1>
+        <p>A master showcase tracking my progressive development across graphic communication, product branding, electrical engineering, and structural design systems.</p>
+        
+        <div class="meta-box">
+            <div class="meta-item">
+                <strong>Submitted By</strong>
+                <span>Muhammad Askani</span>
+            </div>
+            <div class="meta-item">
+                <strong>Submitted To</strong>
+                <span>Ms. Yoo / Ms. Colatosti</span>
+            </div>
+            <div class="meta-item">
+                <strong>Course Code & Section</strong>
+                <span>TAS101 / TIJ101 - Period 4</span>
+            </div>
+            <div class="meta-item">
+                <strong>Date</strong>
+                <span>June 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="unit1-2">
+            <div class="section-header">
+                <h2>Units 1 & 2: <span>Communication Systems & Design Analytics</span></h2>
+                <p>The foundational analysis of system data paths, feedback paradigms, and structural layout configurations.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>System Foundations</h3>
+                    <p>Throughout this operational layer, we modeled the fundamental steps governing modern technical information exchange.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-nodes"></i><strong>System Channels:</strong> Biological, Graphical, Telecommunication, and Wave.</li>
+                        <li><i class="fa-solid fa-arrow-right-arrow-left"></i><strong>Interaction Models:</strong> People-to-People, People-to-Machine, Machine-to-Machine, Machine-to-People.</li>
+                        <li><i class="fa-solid fa-repeat"></i><strong>The Complete Data Loop:</strong> Input (Sender) &rarr; Process (Medium) &rarr; Output (Receiver) &rarr; Feedback Mechanism.</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; font-size: 15px; color: #a0a0aa;">
+                        Reflection: Closed-loop models guarantee message verification. For example, wedding reply cards serve as direct visual feedback loops. Conversely, public advertising flyers operate as completely open-loop systems, requiring downstream performance matrices to evaluate.
+                    </p>
+                </div>
+                <div class="file-embed-box">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <h4>Muhammad's Tech Culminating Portfolio.pdf</h4>
+                    <p>Placeholder: Embed or Upload Your Main Document File Here</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 40px; width: 100%;">
+                <h3>Comprehensive Peer Review & Design Layout Elements</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Design Principle</th>
+                            <th>Technical Application & Structural Evaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Line</strong></td>
+                            <td>Sketched contour vectors and alignment crosshatching establish crisp character form, organize hierarchies, and guide human scanning pathways efficiently.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Shape</strong></td>
+                            <td>Strategic layout framing using balanced geometric bounding profiles (diamonds, circles, rectangles) contrasted directly alongside asymmetrical organic forms.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rhythm & Flow</strong></td>
+                            <td>Systematic repetition of spatial patterns, tiling blocks, and graphic elements creates smooth visual motion paths across the canvas.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Balance</strong></td>
+                            <td>Use of both rigid formal symmetry and dynamic asymmetrical weight shifts to balance compositional focal planes completely.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Emphasis & Hierarchy</strong></td>
+                            <td>Vibrant structural color contrasts set against deep, dark canvas backdrops ensures primary targets (such as "NOW OPEN" elements or a hero product) pop instantly.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="unit3">
+            <div class="section-header">
+                <h2>Unit 3: <span>Typographic Composition as Pure Artwork</span></h2>
+                <p>Arranging, styling, and altering typefaces to communicate emotional tone and balance without heavy relying on background elements.</p>
+            </div>
+            <div class="grid-2">
+                <div class="file-embed-box image-box" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('');">
+                    <i class="fa-solid fa-image"></i>
+                    <h4>Untitled-1.jpg / Screenshot 2026-02-20 143253.png</h4>
+                    <p>Placeholder: Link or Upload Your Final Typography Quote Poster Here</p>
+                </div>
+                <div class="card">
+                    <h3>Project Profile: "Everything begins with an idea"</h3>
+                    <p>The objective was to transform a high-impact motivational quote into an elegant visual design where typography functions as the primary visual asset.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-expand"></i><strong>Canvas Constraints:</strong> 8.5" x 11" Configuration</li>
+                        <li><i class="fa-solid fa-print"></i><strong>Target Resolution:</strong> 300 DPI Ultra-High Quality</li>
+                        <li><i class="fa-solid fa-layer-group"></i><strong>Layer Control:</strong> Isolated custom type-scaling, tracking limits, and independent overlay blending treatments.</li>
+                        <li><i class="fa-solid fa-eye"></i><strong>Design Values:</strong> Superior legibility, meticulous kerning spacing, and calculated spatial weight properties.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="unit4">
+            <div class="section-header">
+                <h2>Unit 4: <span>Commercial Product Mockup & Asset Masking</span></h2>
+                <p>Executing non-destructive 3D texture wrapping onto complex geometric curves inside Adobe Photoshop.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Advanced Digital Production Workflow</h3>
+                    <p>This project bridged the gap between flat surface compositions and real-world 3D packaging design by establishing an asset masking pipeline:</p>
+                    <ul>
+                        <li><i class="fa-solid fa-crop"></i><strong>Canvas Dimensions:</strong> 7" x 9" Working Canvas at 300 DPI.</li>
+                        <li><i class="fa-solid fa-wand-magic-sparkles"></i><strong>Isolating Elements:</strong> Clean edge separation using Object Selection and Quick Selection masking tools.</li>
+                        <li><i class="fa-solid fa-box-archive"></i><strong>Non-Destructive Design:</strong> Mapping patterns directly using custom Clipping Masks bounded exactly to product surfaces.</li>
+                        <li><i class="fa-solid fa-circle-half-stroke"></i><strong>Shadow Preservation:</strong> Using the <strong>Multiply</strong> blend layer profile to pull underlying highlights and natural lighting depths.</li>
+                        <li><i class="fa-solid fa-bezier-curve"></i><strong>Surface Modification:</strong> Transforming 2D assets around conical profiles with the <strong>Arch Upper Warp Transform tool</strong>.</li>
+                    </ul>
+                </div>
+                <div class="file-embed-box image-box">
+                    <i class="fa-solid fa-mug-saucer"></i>
+                    <h4>Paper_Coffee_Cup_ FINAL.jpg</h4>
+                    <p>Placeholder: Drop Your Finished Coffee Cup Design Render Image Here</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="unit5">
+            <div class="section-header">
+                <h2>Unit 5: <span>Capstone Restaurant Branding — Muhammad's Grill House</span></h2>
+                <p>Developing a complete brand identity system and promotional advertisement campaign entirely from scratch.</p>
+            </div>
+            <div class="grid-2">
+                <div class="file-embed-box image-box">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h4>Askani Resturant advertisement (1).jpg</h4>
+                    <p>Placeholder: Link or Upload Your Capstone Restaurant Poster Graphic Here</p>
+                </div>
+                <div class="card">
+                    <h3>Brand System Identity</h3>
+                    <p><strong>Brand Name:</strong> Muhammad's Grill House</p>
+                    <p><strong>Tagline:</strong> <em>"Taste the Fire, Feel the Flavor"</em></p>
+                    <p><strong>Menu Configurations & Offerings:</strong></p>
+                    <ul style="margin-bottom: 20px;">
+                        <li><i class="fa-solid fa-check"></i>Chargrilled Premium Steak with Herb-Roasted Potatoes ($25.00)</li>
+                        <li><i class="fa-solid fa-check"></i>Flame-Kissed Lobster Tail served with Garlic Butter</li>
+                        <li><i class="fa-solid fa-check"></i>Gourmet House Burger paired with Crisp Sidewinder Fries</li>
+                        <li><i class="fa-solid fa-check"></i>Fresh Mediterranean Bowlet topped with Tabbouleh and Dips</li>
+                    </ul>
+                    <p><strong>Contact Specifications:</strong> 123 Main Street, City | Free Residential Delivery Services (+555 555 555 555)</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px; width: 100%;">
+                <h3>Comprehensive Project Design Reflection</h3>
+                <p><strong>Inspiration & Ideation:</strong> The foundation of this brand system comes from my interest in modern, street-style food that pairs farm-to-table freshness with bold flame-cooked flavor. I focused on making a brand that feels active, welcoming, and contemporary—appealing to students and busy young professionals. Inspired by trending minimalist food ads on Instagram, I selected charcoal-textured slate backgrounds to contrast with glowing amber accents, giving the layout energy, heat, and warmth.</p>
+                <p><strong>Development Process & Composition:</strong> I began by drawing four distinct layout concepts in rough sketches to evaluate spacing and text hierarchy. I chose balanced circles to frame each dish, making sure the design looks highly custom rather than cloned from a generic template. The restaurant logo sits front and center on the top axis with the tagline right beneath it to anchor the brand identity immediately. High-contrast color values separate critical elements cleanly.</p>
+                <p><strong>Photoshop Application & Engineering Tools:</strong> Every design asset was placed on independent layers to maintain fine tuning control over alignment. The Move Tool and Grid lines allowed me to lock pieces symmetrically across the 300 DPI layout. Layer Masks were used to blend food plates seamlessly, while custom lighting layers built with the Gradient Tool were placed behind assets to make them stand out. Finally, Hue/Saturation adjusters unified the tone across the entire canvas.</p>
+                <p><strong>Critical Evaluation:</strong> The final composition looks highly polished and clean, establishing a high-end feel through contrast and balance. Managing text scales alongside grouped images without crowding the canvas was a major challenge that required fine-tuning margins multiple times. This project significantly improved my real-world skills in visual hierarchy and canvas structures.</p>
+            </div>
+        </section>
+
+        <section id="unit6">
+            <div class="section-header">
+                <h2>Unit 6: <span>Computer Engineering & Circuit Electronics</span></h2>
+                <p>Designing, simulating, and prototyping smart automated hardware systems on physical breadboards.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Lab Project A13: Automatic Night Light System</h3>
+                    <p>The core objective was to build an automated hardware control circuit where output illumination intensity is <strong>inversely proportional</strong> to ambient room lux levels.</p>
+                    <p><strong>System Logic Path:</strong> Ambient Light Level Rises (&uarr;) &rarr; Photocell Internal Resistance Drops (&darr;) &rarr; Base-Current Diverts From Switch &rarr; Solid-State Transistor Cuts Power &rarr; <strong>LED Components Shut Off Successfully</strong>.</p>
+                    
+                    <h4 style="margin: 15px 0 10px 0; font-size: 18px; color: var(--accent-orange);">Component Architecture Portfolio:</h4>
+                    <ul style="font-size: 15px;">
+                        <li><i class="fa-solid fa-microchip"></i><strong>2N3904 NPN Transistor:</strong> Works as a current-controlled solid-state switch.</li>
+                        <li><i class="fa-solid fa-sun"></i><strong>Light Dependent Resistor (LDR / Photocell):</strong> System input sensor that alters resistance based on lux.</li>
+                        <li><i class="fa-solid fa-sliders"></i><strong>100k Ohm Potentiometer:</strong> Allows manual calibration of the sensitivity thresholds.</li>
+                        <li><i class="fa-solid fa-bolt"></i><strong>47&Omega; & 16k&Omega; Fixed Resistors:</strong> Limits maximum forward currents to prevent component overcurrent failure.</li>
+                        <li><i class="fa-solid fa-lightbulb"></i><strong>Twin Red LEDs:</strong> Luminous output components.</li>
+                    </ul>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="file-embed-box" style="min-height: 200px;">
+                        <i class="fa-solid fa-video"></i>
+                        <h4>Labs Presentation (May 14, 2026 at 2_31 PM).mov</h4>
+                        <p>Placeholder: Link or Embed Your Circuit Video Demo Here</p>
+                    </div>
+                    <div class="file-embed-box" style="min-height: 200px;">
+                        <i class="fa-solid fa-file-waveform"></i>
+                        <h4>Automatic Night Light (1).pdf / project.pdf</h4>
+                        <p>Placeholder: Embed Your Circuit Schematic Diagram Here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="unit7">
+            <div class="section-header">
+                <h2>Unit 7: <span>Structural Engineering — Cardboard Stool Challenge</span></h2>
+                <p>Applying structural force physics and interlocking geometric design to solve a real-world furniture manufacturing problem.</p>
+            </div>
+            <div class="grid-2">
+                <div class="file-embed-box image-box">
+                    <i class="fa-solid fa-box"></i>
+                    <h4>unnamed.jpg / Cardboard Stool Challenge_2025.pdf</h4>
+                    <p>Placeholder: Upload Prototype and Structural Build Images Here</p>
+                </div>
+                <div class="card">
+                    <h3>Strict Technical Parameter Constraints</h3>
+                    <p>The manufacturing process was bound by strict real-world materials and physical requirements:</p>
+                    <ul>
+                        <li><i class="fa-solid fa-ban"></i><strong>Fastener Constraints:</strong> 100% Tape, Glue, Staples, and mechanical fasteners banned.</li>
+                        <li><i class="fa-solid fa-square"></i><strong>Material Limits:</strong> Constructed using exactly **one single** corrugated shipping box.</li>
+                        <li><i class="fa-solid fa-arrows-up-down"></i><strong>Dimensional Constraints:</strong> Absolute total height must sit between 14 inches and 20 inches.</li>
+                        <li><i class="fa-solid fa-weight-hanging"></i><strong>Performance Targets:</strong> Must maintain complete structural integrity under high load tests, remaining ergonomic and stable.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px; width: 100%;">
+                <h3>Engineering Analysis & Development Cycle</h3>
+                <p><strong>1. Define & Research:</strong> We explored the mechanical physics of corrugated cardboards, identifying how the internal triangular wave fluting wedged between layers distributes high vertical compression vectors. We reviewed existing cardboard furniture pieces to understand safe load distribution.</p>
+                <p><strong>2. Iteration & Prototyping:</strong> We initially planned out three distinct design solutions. During structural production, we chose to implement a 3-sided intersecting column base configuration. This change minimized material waste, speed up structural cutting operations, and focused load directly under the user.</p>
+                <p><strong>3. Feedback & Modifications:</strong> Following reviews and instructor input, we changed the top seat component from a circle to a square to increase the overall seating surface area and make cut boundaries cleaner. We also inserted internal support reinforcement plates down inside the center intersection core, achieving flat weight distribution and preventing wall buckling under load.</p>
+                <p><strong>4. Testing, Successes, & Futures:</strong> The interlocking tab flaps locked the seat frame smoothly to the vertical columns without any adhesive assistance. Load tests proved highly successful—the chair felt stable and secure. To improve future variations, we would alter the bottom base flap profiles; the current configuration has minor thickness variances that cause a tiny wobble on smooth surfaces. Scaling down the seat surface slightly would free up material to double-lock the footprint for maximum stability.</p>
+            </div>
+        </section>
+
+        <section id="history" style="border-bottom: none;">
+            <div class="section-header">
+                <h2>Cross-Curricular Analysis: <span>Historical Communication Media</span></h2>
+                <p>Tracing the evolution of data record-keeping frameworks from early history across ancient civilizations.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Ancient Egyptian Papyrus Technology</h3>
+                    <p>Developed around 3000 BCE along the Nile River Delta, this technology marked a massive shift away from heavy clay tablets toward portable information storage systems.</p>
+                    <p><strong>Manufacturing Pipeline:</strong> Slicing raw papyrus stalks into narrow strips, arranging them into alternating crosshatch matrices, pressing layers under high pressure, and air drying into thin, flexible writing sheets. These rolls allowed scribes to document extensive trade accounts, legal frameworks, and religious sheets, providing a lightweight, easily transportable data format.</p>
+                </div>
+                <div class="card">
+                    <h3>Mesopotamian Cuneiform Frameworks</h3>
+                    <p>Invented around 3200 BCE by Sumerian merchants to record data without relying purely on human memory.</p>
+                    <p><strong>Technical Application:</strong> Stamping a wedge-tipped reed stylus straight into moist clay tablets to form symbols, which were hard baked to preserve information for millennia. This early system allowed societies to document trading parameters, inventory counts, and foundational laws securely, with many tablets still perfectly readable over 5,000 years later.</p>
+                </div>
+            </div>
+            <p style="text-align: center; color: #8b949e; font-size: 14px; margin-top: 40px;">
+                Source Documents Referenced: <em>Muhammad Askani - The Eras of Communication Technologies.pdf</em>
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+```
